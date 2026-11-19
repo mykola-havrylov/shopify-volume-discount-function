@@ -1,0 +1,31 @@
+{
+  "name": "volume-discount",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "extensions/*"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p extensions/volume-discount && tsc --noEmit -p extensions/volume-discount/tests && tsc --noEmit -p extensions/app-home",
+    "typegen": "shopify app function typegen --path extensions/volume-discount",
+    "test": "npm run test --workspace extensions/volume-discount",
+    "function:build": "shopify app function build --path extensions/volume-discount",
+    "function:run": "node scripts/function-run.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}
