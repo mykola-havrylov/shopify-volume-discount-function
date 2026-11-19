@@ -1,0 +1,12 @@
+agents-doc/
+node_modules/
+dist/
+generated/
+.shopify/
+package-lock.json
+*.wasm
+extensions/*/schema.graphql
+extensions/*/shopify.d.ts
+/*.md
+!/README.md
+!/THIRD_PARTY_NOTICES.md

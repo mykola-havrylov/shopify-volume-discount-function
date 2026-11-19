@@ -8,6 +8,12 @@ node_modules/
 
 # Shopify CLI
 .shopify/
+.shopify.lock
+
+# Build output
+dist/
+generated/
+*.wasm
 
 # Logs
 *.log
