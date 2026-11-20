@@ -39,3 +39,23 @@ Sources checked on 2026-11-19.
 - Dev stores can be created with the Basic, Grow, Advanced or Plus plan at no cost ([Dev stores](https://shopify.dev/docs/apps/build/stores/development-stores)). The Plus plan gives the store the same Function availability as a production Plus store.
 
 **Rejected alternative: a dev store on a non-Plus plan.** A custom app with a Function API would not be available there.
+
+## 4. Catalog seeded by script through a separate Dev Dashboard app
+
+**Decision.** Products, variants, images, collections and menus are created by `npm run catalog:seed` from `data/products.csv`, the image plan in `data/images/` and `scripts/src/catalog.js`. `npm run catalog:verify` checks the store against the same files. The scripts authenticate as a separate Dev Dashboard app with the scopes `write_products`, `write_files`, `write_publications` and `write_online_store_navigation`.
+
+**Why.**
+
+- The demo store can be rebuilt identically, and every test cart refers to products and collections that exist in the files.
+- The scripts use the client credentials grant: the app exchanges its client ID and secret for an access token at run time, and the token stays in memory. The grant works only when the app and the store belong to the same Dev Dashboard organization ([Client credentials grant](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant)).
+- The Admin API version is pinned to `2026-10`, and the client fails when Shopify serves a different version ([API versioning](https://shopify.dev/docs/api/usage/versioning)).
+- Writes are idempotent. Products are saved with [`productSet`](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/productSet) keyed by handle, and collections are looked up by handle before [`collectionCreate`](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/collectionCreate). Images are matched by alt text and uploaded through [`stagedUploadsCreate`](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/stagedUploadsCreate) only when missing. Menus are updated with [`menuUpdate`](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/menuUpdate) only when their items differ, and [`menuCreate`](https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/menuCreate) is used only when a handle is missing.
+- Collections are automated, so membership follows the CSV. `Volume deal` uses the `volume-deal` tag, so the discount's eligible products are changed by editing tags, not collection rules.
+
+**Rejected alternative: the scopes on the `volume-discount` app.** The discount app needs none of these scopes. Granting them would give the installed app write access to products, files and navigation only for the sake of a seed script.
+
+## 5. Inventory is not tracked
+
+**Decision.** Every variant is created with inventory tracking off, and `catalog:verify` fails if a variant is tracked or not available for sale.
+
+**Why.** Test carts must never run into a sold-out variant, and large test quantities must stay possible without restocking.

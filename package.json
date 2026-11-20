@@ -18,7 +18,10 @@
     "typegen": "shopify app function typegen --path extensions/volume-discount",
     "test": "npm run test --workspace extensions/volume-discount",
     "function:build": "shopify app function build --path extensions/volume-discount",
-    "function:run": "node scripts/function-run.js"
+    "function:run": "node scripts/function-run.js",
+    "catalog:seed": "node scripts/seed-catalog.js",
+    "catalog:seed:dry-run": "node scripts/seed-catalog.js --dry-run",
+    "catalog:verify": "node scripts/verify-catalog.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

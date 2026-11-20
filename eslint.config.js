@@ -27,7 +27,13 @@ export default defineConfig(
   {
     files: ["scripts/**/*.js"],
     languageOptions: {
-      globals: { process: "readonly", console: "readonly" },
+      globals: {
+        process: "readonly",
+        console: "readonly",
+        fetch: "readonly",
+        URLSearchParams: "readonly",
+        setTimeout: "readonly",
+      },
     },
   },
   {
