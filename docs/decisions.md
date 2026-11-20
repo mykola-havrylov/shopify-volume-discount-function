@@ -59,3 +59,23 @@ Sources checked on 2026-11-19.
 **Decision.** Every variant is created with inventory tracking off, and `catalog:verify` fails if a variant is tracked or not available for sale.
 
 **Why.** Test carts must never run into a sold-out variant, and large test quantities must stay possible without restocking.
+
+## 6. Configuration in a discount metafield
+
+**Decision.** Each discount stores its configuration as JSON in its own metafield `$app:function-configuration`. The metafield definition is declared in `shopify.app.toml`. Both run targets read the metafield in their input query, and the same metafield supplies the `$collectionIds` input query variable through `input_variables` on each target.
+
+**Why.**
+
+- The tiers belong to a discount: two discounts can target different collections with different tiers. Shopify's discount UI tutorial stores the function configuration in a JSON metafield on the discount and declares its definition under `[discount.metafields.app.<key>]` in `shopify.app.toml` ([Build a discounts UI with admin UI extensions](https://shopify.dev/docs/apps/build/discounts/build-ui-extension)).
+- Each top-level key of the JSON metafield becomes an input query variable, so `collectionIds` feeds `inAnyCollection(ids: $collectionIds)` without a second metafield. Variables are set per target with `input_variables`; the extension-level `[extensions.input.variables]` block is deprecated, and the two forms can't be combined ([Use variables in input queries](https://shopify.dev/docs/apps/build/functions/input-queries/use-variables-input-queries)).
+- One metafield costs 3 points of the 30-point input query budget. Each run target's query costs 9 points in total (see `docs/function.md`) ([Function APIs: input query limits](https://shopify.dev/docs/api/functions/2026-10#input-query-limits)).
+- When the metafield is missing, every variable is `null`, so `inAnyCollection` is `false` for every line, and the validator rejects the missing configuration (`not_an_object`).
+- The configuration rules live in one module, `shared/config.ts`, written for both the function and the admin settings extension, so the rules a merchant sees and the rules checkout applies cannot drift apart.
+
+**Rejected alternative: an app-owned metaobject (`$app:…`).** A function can read `$app` metaobjects in its input query ([About metaobjects](https://shopify.dev/docs/apps/build/metaobjects)). A metaobject holds store-wide data, not settings of one discount. It also costs more: 1 point for the metaobject and 3 points for each `field(key:)`, against 3 points for one metafield.
+
+## 7. Discount combinations stay on the discount
+
+**Decision.** The function configuration has no `combinesWith` setting. Combinations with other product, order and shipping discounts are set on the discount itself.
+
+**Why.** `combinesWith` is a field of the app discount (`DiscountAutomaticApp`, `DiscountCodeApp`) that Shopify evaluates; the function input does not contain it ([DiscountAutomaticApp](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/DiscountAutomaticApp)). A copy in the function configuration would be a second source of truth that the function never reads.
