@@ -1,13 +1,24 @@
-query DeliveryInput {
+query DeliveryInput($collectionIds: [ID!]) {
   cart {
+    lines {
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            inAnyCollection(ids: $collectionIds)
+          }
+        }
+      }
+    }
     deliveryGroups {
       id
-      deliveryOptions {
-        deliveryMethodType
-      }
     }
   }
   discount {
     discountClasses
+    metafield(namespace: "$app", key: "function-configuration") {
+      jsonValue
+    }
   }
 }

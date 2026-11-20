@@ -4,6 +4,10 @@
 
 Vitest, the runner that ships with the Shopify Discount Function template. Tests use `@shopify/shopify-function-test-helpers`, also from the template, to build the Wasm module and run it on JSON fixtures.
 
+## Unit tests
+
+`extensions/volume-discount/tests/config.test.ts` covers the configuration validator in `shared/config.ts`: a valid configuration, every error code, the boundary values and the ignored keys.
+
 ## Fixtures
 
 `extensions/volume-discount/tests/fixtures/*.json`, one file per case:
