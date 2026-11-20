@@ -12,7 +12,7 @@ Sources checked on 2026-11-19.
 - The same page says JavaScript functions reach instruction limits sooner than Rust and that "Shopify strongly recommends Rust". The Javy-built module has no JavaScript engine of its own. It is linked to the engine at runtime, and the engine interprets the code, so the same logic runs more instructions than in Rust ([Optimize instruction counts](https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts)).
 - A tiered volume discount needs a single pass over cart lines: sum the quantity of eligible lines, pick a tier, return one product discount and, when the tier includes it, one shipping discount. The work grows linearly with the number of lines.
 - The limit for carts of up to 200 lines is 11 million instructions ([Function APIs](https://shopify.dev/docs/api/functions/2026-10)). The choice holds only while the count measured with `shopify app function run --json` on a 200-line cart stays inside the budget that CI enforces.
-- Measured on the current build (Shopify CLI 4.9.4, 2026-11-19, empty-cart fixtures): 100,471 instructions for `cart.lines.discounts.generate.run` and 100,882 for `cart.delivery-options.discounts.generate.run`.
+- Measured (Shopify CLI 4.9.4, 2026-11-20): 7,049,154 instructions on the 200-line cart and 316,000 to 660,000 on the fixtures of up to four lines. All results are in [`limits.md`](limits.md); the budget is decision 8.
 
 **Rejected alternative: Rust.** Lower instruction counts, but it adds a second toolchain for logic that does not need it. Migrating to Rust is the path if the logic grows or the measured count approaches the budget. Shopify documents a migration inside the same extension ([Optimize instruction counts](https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts)).
 
@@ -79,3 +79,16 @@ Sources checked on 2026-11-19.
 **Decision.** The function configuration has no `combinesWith` setting. Combinations with other product, order and shipping discounts are set on the discount itself.
 
 **Why.** `combinesWith` is a field of the app discount (`DiscountAutomaticApp`, `DiscountCodeApp`) that Shopify evaluates; the function input does not contain it ([DiscountAutomaticApp](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/DiscountAutomaticApp)). A copy in the function configuration would be a second source of truth that the function never reads.
+
+## 8. Instruction budget of 8 million
+
+**Decision.** Every fixture must run within 8,000,000 instructions, 73% of the 11 million limit. `npm test` fails above it, and CI runs `npm test` on every pull request.
+
+**Why.**
+
+- The heaviest workload Shopify applies the base limits to is a cart of 200 lines. On that cart, with 150 lines discounted, the function runs 7,049,154 instructions; the fixtures of up to four lines take 316,000 to 660,000 ([`limits.md`](limits.md)).
+- Most of the 200-line cost is the JavaScript engine reading the input and writing the output. The same input with an immediate return already takes 3,938,733 instructions, and the output must name every discounted line, because a product discount accepts only `cartLine` targets.
+- A budget of about 50% would require Rust, which decision 1 rejects while the logic stays a single pass. The 8 million budget keeps about 13% above the heaviest measured run, so a change that makes the per-line work noticeably heavier fails CI.
+- Shopify recommends Rust for functions that need lower instruction counts and documents migrating inside the same extension ([Optimize instruction counts](https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts)). That is the path if the logic grows or the budget is reached.
+
+**Rejected alternatives.** Migrating to Rust now: a second toolchain, and the validator would have to exist twice, in TypeScript for the admin extension and in Rust for the function. Measuring the budget only on smaller carts: the 200-line cart is the case the base limits are defined for.

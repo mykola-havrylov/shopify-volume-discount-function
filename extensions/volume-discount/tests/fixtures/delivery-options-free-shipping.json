@@ -1,0 +1,88 @@
+{
+  "payload": {
+    "export": "cart-delivery-options-discounts-generate-run",
+    "target": "cart.delivery-options.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          }
+        ],
+        "deliveryGroups": [
+          {
+            "id": "gid://shopify/CartDeliveryGroup/1"
+          },
+          {
+            "id": "gid://shopify/CartDeliveryGroup/2"
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": ["PRODUCT", "SHIPPING"],
+        "metafield": {
+          "jsonValue": {
+            "collectionIds": ["gid://shopify/Collection/1001"],
+            "tiers": [
+              {
+                "minQuantity": 2,
+                "percentage": 10
+              },
+              {
+                "minQuantity": 4,
+                "percentage": 15
+              },
+              {
+                "minQuantity": 6,
+                "percentage": 20
+              }
+            ],
+            "freeShippingFromTier": 3
+          }
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "deliveryDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Volume tier 3: free shipping",
+                "targets": [
+                  {
+                    "deliveryGroup": {
+                      "id": "gid://shopify/CartDeliveryGroup/1"
+                    }
+                  },
+                  {
+                    "deliveryGroup": {
+                      "id": "gid://shopify/CartDeliveryGroup/2"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": "100"
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -5,9 +5,7 @@ query DeliveryInput($collectionIds: [ID!]) {
       merchandise {
         __typename
         ... on ProductVariant {
-          product {
-            inAnyCollection(ids: $collectionIds)
-          }
+          inAnyCollection(ids: $collectionIds)
         }
       }
     }
