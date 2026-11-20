@@ -1,0 +1,42 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 6,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": ["PRODUCT", "SHIPPING"],
+        "metafield": {
+          "jsonValue": {
+            "collectionIds": ["gid://shopify/Collection/1001"],
+            "tiers": [
+              {
+                "minQuantity": 4,
+                "percentage": 15
+              },
+              {
+                "minQuantity": 2,
+                "percentage": 10
+              }
+            ],
+            "freeShippingFromTier": 3
+          }
+        }
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

@@ -7,6 +7,17 @@ The `volume-discount` function implements the Discount Function API `2026-10` wi
 | `cart.lines.discounts.generate.run`            | `cart-lines-discounts-generate-run`            | Product        |
 | `cart.delivery-options.discounts.generate.run` | `cart-delivery-options-discounts-generate-run` | Shipping       |
 
+## Behaviour
+
+1. A cart line is eligible when its merchandise is a product variant in one of the configured collections. Custom products are never eligible.
+2. The eligible quantity is the sum of the quantities of eligible lines. Variants of the same product count separately, so 3 × 50 g and 2 × 100 g of one tea make 5.
+3. The reached tier is the highest tier whose `minQuantity` is at most the eligible quantity.
+4. Product target: when the discount has the Product class and a tier is reached, one candidate applies the tier's percentage to every eligible line, with the message `Volume tier <n>: <percentage>% off`.
+5. Delivery target: when the discount has the Shipping class, `freeShippingFromTier` is set and the reached tier is at least that tier, one candidate takes 100% off every delivery group, with the message `Volume tier <n>: free shipping`.
+6. A missing or invalid configuration, a missing discount class or a quantity below the first tier returns no operations.
+
+The function returns percentages only and never calculates amounts, so it does no currency conversion or rounding. A fractional percentage such as 12.5 is passed through unchanged (fixture `cart-lines-fractional-percentage.json`).
+
 ## Configuration
 
 Each discount stores its configuration as JSON in the discount metafield `$app:function-configuration`, declared in `shopify.app.toml` as `[discount.metafields.app.function-configuration]` with type `json`.
@@ -49,7 +60,7 @@ The limit of 100 collections matches the maximum length of a list input query va
 
 ## Input queries
 
-Top-level keys of the configuration metafield become input query variables (`input_variables` on each target in `shopify.extension.toml`). `collectionIds` is passed to `inAnyCollection`, so the function learns collection membership without reading collections itself.
+Top-level keys of the configuration metafield become input query variables (`input_variables` on each target in `shopify.extension.toml`). `collectionIds` is passed to `inAnyCollection`, so the function learns collection membership without reading collections itself. The field is selected on `ProductVariant`: a variant counts as a member when it or its product is in the collection, and selecting it there saves one nested object per cart line in the input.
 
 `src/cart_lines_discounts_generate_run.graphql`:
 
@@ -62,9 +73,7 @@ query CartInput($collectionIds: [ID!]) {
       merchandise {
         __typename
         ... on ProductVariant {
-          product {
-            inAnyCollection(ids: $collectionIds)
-          }
+          inAnyCollection(ids: $collectionIds)
         }
       }
     }
@@ -88,7 +97,7 @@ The budget is 30 points per query.
 | ------------------------------------- | -----------: | --------------: |
 | `lines.id`                            |            1 |               — |
 | `lines.quantity`                      |            1 |               1 |
-| `product.inAnyCollection`             |            3 |               3 |
+| `ProductVariant.inAnyCollection`      |            3 |               3 |
 | `deliveryGroups.id`                   |            — |               1 |
 | `discount.discountClasses`            |            1 |               1 |
 | `discount.metafield`                  |            3 |               3 |

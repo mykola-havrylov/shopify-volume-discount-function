@@ -1,0 +1,2406 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/5",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/6",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/7",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/8",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/9",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/10",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/11",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/12",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/13",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/14",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/15",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/16",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/17",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/18",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/19",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/20",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/21",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/22",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/23",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/24",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/25",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/26",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/27",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/28",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/29",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/30",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/31",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/32",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/33",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/34",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/35",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/36",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/37",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/38",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/39",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/40",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/41",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/42",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/43",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/44",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/45",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/46",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/47",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/48",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/49",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/50",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/51",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/52",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/53",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/54",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/55",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/56",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/57",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/58",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/59",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/60",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/61",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/62",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/63",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/64",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/65",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/66",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/67",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/68",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/69",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/70",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/71",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/72",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/73",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/74",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/75",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/76",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/77",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/78",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/79",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/80",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/81",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/82",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/83",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/84",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/85",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/86",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/87",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/88",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/89",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/90",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/91",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/92",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/93",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/94",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/95",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/96",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/97",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/98",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/99",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/100",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/101",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/102",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/103",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/104",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/105",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/106",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/107",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/108",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/109",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/110",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/111",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/112",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/113",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/114",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/115",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/116",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/117",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/118",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/119",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/120",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/121",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/122",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/123",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/124",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/125",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/126",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/127",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/128",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/129",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/130",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/131",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/132",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/133",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/134",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/135",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/136",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/137",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/138",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/139",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/140",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/141",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/142",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/143",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/144",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/145",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/146",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/147",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/148",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/149",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/150",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/151",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/152",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/153",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/154",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/155",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/156",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/157",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/158",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/159",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/160",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/161",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/162",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/163",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/164",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/165",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/166",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/167",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/168",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/169",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/170",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/171",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/172",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/173",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/174",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/175",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/176",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/177",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/178",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/179",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/180",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/181",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/182",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/183",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/184",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/185",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/186",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/187",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/188",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/189",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/190",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/191",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/192",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/193",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/194",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/195",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/196",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/197",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/198",
+            "quantity": 3,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/199",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": true
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/200",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "inAnyCollection": false
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": ["PRODUCT", "SHIPPING"],
+        "metafield": {
+          "jsonValue": {
+            "collectionIds": ["gid://shopify/Collection/1001"],
+            "tiers": [
+              {
+                "minQuantity": 2,
+                "percentage": 10
+              },
+              {
+                "minQuantity": 4,
+                "percentage": 15
+              },
+              {
+                "minQuantity": 6,
+                "percentage": 20
+              }
+            ],
+            "freeShippingFromTier": 3
+          }
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Volume tier 3: 20% off",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/5"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/6"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/7"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/9"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/10"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/11"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/13"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/14"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/15"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/17"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/18"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/19"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/21"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/22"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/23"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/25"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/26"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/27"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/29"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/30"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/31"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/33"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/34"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/35"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/37"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/38"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/39"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/41"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/42"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/43"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/45"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/46"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/47"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/49"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/50"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/51"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/53"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/54"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/55"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/57"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/58"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/59"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/61"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/62"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/63"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/65"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/66"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/67"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/69"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/70"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/71"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/73"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/74"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/75"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/77"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/78"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/79"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/81"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/82"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/83"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/85"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/86"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/87"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/89"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/90"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/91"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/93"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/94"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/95"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/97"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/98"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/99"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/101"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/102"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/103"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/105"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/106"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/107"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/109"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/110"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/111"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/113"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/114"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/115"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/117"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/118"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/119"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/121"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/122"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/123"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/125"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/126"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/127"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/129"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/130"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/131"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/133"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/134"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/135"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/137"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/138"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/139"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/141"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/142"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/143"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/145"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/146"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/147"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/149"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/150"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/151"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/153"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/154"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/155"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/157"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/158"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/159"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/161"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/162"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/163"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/165"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/166"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/167"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/169"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/170"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/171"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/173"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/174"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/175"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/177"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/178"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/179"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/181"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/182"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/183"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/185"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/186"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/187"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/189"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/190"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/191"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/193"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/194"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/195"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/197"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/198"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/199"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": "20"
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  }
+}
