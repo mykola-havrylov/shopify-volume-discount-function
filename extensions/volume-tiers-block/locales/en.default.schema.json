@@ -1,0 +1,20 @@
+{
+  "blocks": {
+    "volume_tiers": {
+      "name": "Buy more, save more",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "info": "Leave empty to show \"Buy more, save more\"."
+        },
+        "style": {
+          "label": "Style",
+          "options": {
+            "outlined": "Outlined",
+            "filled": "Filled"
+          }
+        }
+      }
+    }
+  }
+}

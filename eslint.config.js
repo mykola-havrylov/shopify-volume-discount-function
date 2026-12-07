@@ -37,6 +37,13 @@ export default defineConfig(
     },
   },
   {
+    files: ["extensions/volume-tiers-block/assets/*.js"],
+    languageOptions: {
+      sourceType: "script",
+      globals: { document: "readonly" },
+    },
+  },
+  {
     files: ["extensions/app-home/**/*.jsx"],
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },

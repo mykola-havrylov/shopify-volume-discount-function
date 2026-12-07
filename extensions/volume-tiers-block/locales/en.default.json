@@ -1,0 +1,10 @@
+{
+  "volume_tiers": {
+    "heading": "Buy more, save more",
+    "quantity": "Quantity",
+    "discount": "Discount",
+    "min_quantity": "{{ quantity }}+ items",
+    "percentage": "{{ percentage }}% off",
+    "free_shipping": "Free shipping"
+  }
+}
