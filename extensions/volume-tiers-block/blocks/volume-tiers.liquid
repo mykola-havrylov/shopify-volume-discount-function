@@ -1,0 +1,84 @@
+{% doc %}
+  Volume tiers app block for the product page. Lists the quantity tiers of the volume
+  discount from the app-data configuration and renders nothing when no configuration
+  exists or the product is outside the discount collections.
+{% enddoc %}
+{%- liquid
+  assign config = app.metafields.volume_discount.storefront_config.value
+  assign eligible = false
+  if config.tiers.size > 0 and config.collectionIds.size > 0
+    for collection in product.collections
+      assign collection_gid = 'gid://shopify/Collection/' | append: collection.id
+      if config.collectionIds contains collection_gid
+        assign eligible = true
+        break
+      endif
+    endfor
+  endif
+  assign default_heading = 'volume_tiers.heading' | t
+  assign heading = block.settings.heading | default: default_heading
+-%}
+{%- if eligible -%}
+  <div class="volume-tiers volume-tiers--{{ block.settings.style | escape }}" data-volume-tiers>
+    <table class="volume-tiers__table">
+      <caption class="volume-tiers__caption">
+        {{- heading | escape -}}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'volume_tiers.quantity' | t }}</th>
+          <th scope="col">{{ 'volume_tiers.discount' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for tier in config.tiers -%}
+          <tr class="volume-tiers__row" data-min-quantity="{{ tier.minQuantity | escape }}">
+            <td>{{ 'volume_tiers.min_quantity' | t: quantity: tier.minQuantity }}</td>
+            <td>
+              {{- 'volume_tiers.percentage' | t: percentage: tier.percentage -}}
+              {%- if config.freeShippingFromTier and forloop.index >= config.freeShippingFromTier -%}
+                <span class="volume-tiers__shipping">{{ 'volume_tiers.free_shipping' | t }}</span>
+              {%- endif -%}
+            </td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.volume_tiers.name",
+  "target": "content",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "javascript": "volume-tiers.js",
+  "stylesheet": "volume-tiers.css",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.volume_tiers.settings.heading.label",
+      "info": "t:blocks.volume_tiers.settings.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.volume_tiers.settings.style.label",
+      "options": [
+        {
+          "value": "outlined",
+          "label": "t:blocks.volume_tiers.settings.style.options.outlined"
+        },
+        {
+          "value": "filled",
+          "label": "t:blocks.volume_tiers.settings.style.options.filled"
+        }
+      ],
+      "default": "outlined"
+    }
+  ]
+}
+{% endschema %}

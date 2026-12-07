@@ -119,3 +119,15 @@ Sources checked on 2026-11-19.
 **Limits.** There is one copy per store: it holds the configuration of the last saved volume discount. Deleting or deactivating a discount does not clear it, because the app has no backend that receives discount events.
 
 **Rejected alternative: a shop metafield in a public namespace (for example `custom`).** Other apps with access to the shop, staff and translations can change it, and the storefront would render whatever they write.
+
+## 11. Product page block
+
+**Decision.** The `volume-tiers-block` theme app extension adds the app block "Buy more, save more" for product templates (`target: "content"`, `enabled_on.templates: ["product"]`). It renders the tiers from `app.metafields.volume_discount.storefront_config` as a table and renders nothing when that metafield is missing or none of `product.collections` is in `collectionIds`. A small script marks the row reached by the quantity input of the product form in the same section with `aria-current`; without the script the table stays complete.
+
+**Why.**
+
+- App blocks are added by merchants in the theme editor to sections that accept `@app` blocks, and load their CSS and JavaScript from the extension's `assets` folder through the `stylesheet` and `javascript` schema attributes ([Configure theme app extensions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration)).
+- The eligibility check happens in Liquid, so an ineligible product gets no markup at all. `available_if` was not used: it accepts only a boolean app-data metafield and hides the block for the whole store, not per product ([Conditional app blocks](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration#conditional-app-blocks)).
+- The script reads the standard `input[name="quantity"]` and listens to `input`, `change` and `click` on the document, so it does not depend on one theme's quantity component. In Horizon the plus and minus buttons change the value without a native `change` event, and the click listener covers them.
+
+**Limits.** `product.collections` lists only collections published to the Online Store sales channel ([Liquid `product` object](https://shopify.dev/docs/api/liquid/objects/product)); the function counts membership regardless of channel. A discount collection that is not published to the Online Store gets the discount at checkout but shows no block. The highlight follows the quantity in the product form, not the total of eligible items already in the cart.
