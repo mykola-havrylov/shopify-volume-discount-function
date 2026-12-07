@@ -19,6 +19,9 @@ description = "t:description"
   input_variables = { namespace = "$app", key = "function-configuration" }
   export = "cart-delivery-options-discounts-generate-run"
 
+  [extensions.ui]
+  handle = "volume-discount-settings"
+
   [extensions.build]
   command = ""
   path = "dist/function.wasm"

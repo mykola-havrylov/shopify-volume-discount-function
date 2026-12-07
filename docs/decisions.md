@@ -92,3 +92,30 @@ Sources checked on 2026-11-19.
 - Shopify recommends Rust for functions that need lower instruction counts and documents migrating inside the same extension ([Optimize instruction counts](https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts)). That is the path if the logic grows or the budget is reached.
 
 **Rejected alternatives.** Migrating to Rust now: a second toolchain, and the validator would have to exist twice, in TypeScript for the admin extension and in Rust for the function. Measuring the budget only on smaller carts: the 200-line cart is the case the base limits are defined for.
+
+## 9. Admin settings extension saves through the discount form
+
+**Decision.** The `volume-discount-settings` admin UI extension renders on the discount details page (`admin.discount-details.function-settings.render`) and is linked to the function with `[extensions.ui] handle` in the function's `shopify.extension.toml`. On save it sorts the tiers, validates them with `shared/config.ts` and writes the configuration with `applyMetafieldChange`. It keeps the discount classes at Product, plus Shipping only while free shipping is on.
+
+**Why.**
+
+- The settings form is part of the discount page: the admin waits for the promise passed to `event.waitUntil` in `onSubmit` and aborts the whole save, showing the error message, when the promise rejects ([FunctionSettings](https://shopify.dev/docs/api/admin-extensions/2026-10/web-components/forms/function-settings)). Invalid settings never reach the metafield the function reads.
+- `shopify.discounts.updateDiscountClasses` sets the classes from the extension ([Discount Function Settings API](https://shopify.dev/docs/api/admin-extensions/2026-10/target-apis/contextual-apis/discount-function-settings-api)). The function returns no operations for a class that is off, so keeping Shipping off without free shipping avoids an empty shipping candidate on every run.
+- A hidden text field holds the serialized form state, so adding or removing a tier or a collection marks the form as changed, as in Shopify's discount UI tutorial ([Build a discounts UI with admin UI extensions](https://shopify.dev/docs/apps/build/discounts/build-ui-extension)).
+- The app requests two access scopes. `read_products` covers the collection titles and the collection picker. `write_discounts` is required by Shopify CLI for the `[discount.metafields.app.function-configuration]` definition in `shopify.app.toml`: `shopify app dev` fails with "[discount]: Requires the following access scope: write_discounts" without it (Shopify CLI 5.2.1). Admin GraphQL requests from the extension run in online mode with the signed-in staff member's permissions ([Admin UI extensions: direct API access](https://shopify.dev/docs/api/admin-extensions/2026-10#direct-api-access)).
+
+**Rejected alternative: an App Home settings page.** It would have to find and update discounts through the Admin API, outside the page where merchants create the discount.
+
+## 10. Product page tiers in an app-data metafield
+
+**Decision.** After the discount metafield is updated, the settings extension writes the same validated configuration to the app-data metafield `volume_discount.storefront_config` (JSON) on the app installation, with `metafieldsSet` and `currentAppInstallation.id`. The product page block reads it in Liquid as `app.metafields.volume_discount.storefront_config`. If this write fails, the save is aborted.
+
+**Why.**
+
+- Liquid can't read discount metafields, so the product page needs a copy.
+- App-data metafields live on the app installation, are hidden from the Shopify admin and can be changed only by the app; Liquid reads them through `app.metafields`. They need no definition in `shopify.app.toml` and no `$app` prefix ([About metafields: app-data metafields](https://shopify.dev/docs/apps/build/metafields#app-data-metafields), [Liquid `app` object](https://shopify.dev/docs/api/liquid/objects/app)).
+- Shopify recommends app-owned or app-data metafields for every value a storefront extension renders ([Store storefront settings where only your app can write them](https://shopify.dev/docs/apps/build/security/storefront/store-settings-in-app-owned-metafields)).
+
+**Limits.** There is one copy per store: it holds the configuration of the last saved volume discount. Deleting or deactivating a discount does not clear it, because the app has no backend that receives discount events.
+
+**Rejected alternative: a shop metafield in a public namespace (for example `custom`).** Other apps with access to the shop, staff and translations can change it, and the storefront would render whatever they write.
