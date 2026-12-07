@@ -1,0 +1,47 @@
+{
+  "name": "Volume discount settings",
+  "description": "Quantity tiers, collections and free shipping for a volume discount",
+  "form": {
+    "state": "Volume discount settings state"
+  },
+  "collections": {
+    "heading": "Collections",
+    "help": "Products in these collections count toward the tiers and get the discount.",
+    "choose": "Choose collections",
+    "remove": "Remove {{title}}"
+  },
+  "tiers": {
+    "heading": "Quantity tiers",
+    "help": "The highest tier the cart reaches applies. Tiers are sorted by quantity when you save.",
+    "minQuantity": "Tier {{tier}}: minimum quantity",
+    "percentage": "Tier {{tier}}: discount",
+    "units": "items",
+    "add": "Add tier",
+    "sort": "Sort by quantity",
+    "remove": "Remove tier {{tier}}"
+  },
+  "shipping": {
+    "heading": "Free shipping",
+    "enable": "Free shipping from a tier",
+    "help": "Shipping becomes free when the cart reaches the selected tier.",
+    "fromTier": "Free shipping from",
+    "tierOption": "Tier {{tier}}"
+  },
+  "errors": {
+    "invalid": "Fix the highlighted volume discount settings.",
+    "save": "Volume discount settings could not be saved. Try again.",
+    "not_an_object": "Settings are missing.",
+    "collections_missing": "Choose at least one collection.",
+    "collections_too_many": "Choose 100 collections or fewer.",
+    "collection_invalid": "One of the collections is not valid. Choose the collections again.",
+    "collection_duplicate": "A collection is selected more than once.",
+    "tiers_missing": "Add at least one tier.",
+    "tiers_too_many": "Use 5 tiers or fewer.",
+    "tier_invalid": "This tier is not valid.",
+    "min_quantity_invalid": "Enter a whole number from 2 to 1000.",
+    "min_quantity_not_ascending": "Each tier needs a higher quantity than the tier before.",
+    "percentage_invalid": "Enter a percentage above 0 and up to 100.",
+    "percentage_not_ascending": "Each tier needs a higher discount than the tier before.",
+    "free_shipping_tier_invalid": "Choose one of the tiers."
+  }
+}

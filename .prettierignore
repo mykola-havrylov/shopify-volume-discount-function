@@ -2,6 +2,7 @@ agents-doc/
 node_modules/
 dist/
 generated/
+extensions/*/manifest.json
 .shopify/
 package-lock.json
 *.wasm

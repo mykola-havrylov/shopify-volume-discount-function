@@ -42,6 +42,8 @@ Each discount stores its configuration as JSON in the discount metafield `$app:f
 
 Other keys are ignored. Combinations with other discounts are a setting of the discount itself, not of this configuration.
 
+Merchants edit the configuration in the `volume-discount-settings` admin extension on the discount details page: collections through the collection picker, up to 5 tiers (sorted by quantity on save) and a free shipping switch with the starting tier. The extension validates with the same `shared/config.ts` before saving.
+
 ## Validation
 
 `validateConfig` in `shared/config.ts` returns either the normalised configuration or a list of errors, each with a path (for example `tiers.1.percentage`) and a code.
