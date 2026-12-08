@@ -57,7 +57,7 @@ Free shipping, `cart.delivery-options.discounts.generate.run`:
 
 ## Manual end-to-end checks
 
-Run on 2026-12-07 on the development store with app version `volume-discount-2`, released with Shopify CLI 5.2.1. Discount "Volume deal tiers": collection Volume deal, tiers 2+ 10%, 4+ 15%, 6+ 20%, free shipping from tier 3. Carts were opened with cart permalinks and checked on the checkout page with a US address, before payment; no orders were placed. Prices: Assam Breakfast 50 g $8.00, 100 g $14.00 (in Volume deal); Gunpowder Green 50 g $7.00 (not in Volume deal). Shipping rates: Standard $8.00, Express $15.00.
+Run on 2026-12-08 on the development store with app version `volume-discount-4`, released with Shopify CLI 5.2.2, with no development preview active. Discount "Volume deal tiers" (an automatic app discount on the released function): collection Volume deal, tiers 2+ 10%, 4+ 15%, 6+ 20%, free shipping from tier 3. Carts were opened with cart permalinks and checked on the checkout page with a US address, before payment; no orders were placed. Prices: Assam Breakfast 50 g $8.00, 100 g $14.00 (in Volume deal); Gunpowder Green 50 g $7.00 (not in Volume deal). Shipping rates: Standard $8.00, Express $15.00.
 
 | Cart                                                        | Checkout result                                                                                       |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -71,7 +71,9 @@ Run on 2026-12-07 on the development store with app version `volume-discount-2`,
 
 For the combined case, `TEA5` was set to combine with product and shipping discounts, and "Volume deal tiers" to combine with order discounts.
 
-Product page block on the Horizon theme, checked in the theme editor and on the storefront at 1523 px and 390 px wide:
+The theme cart page shows the same product discount before checkout: 6 × Assam 50 g appears as "Volume tier 3: 20% off", $6.40 instead of $8.00 per unit, estimated total $38.40.
+
+Product page block on the Horizon theme, checked in the theme editor and on the storefront at 1523 px and 390 px wide, and again at 1280 px with the block assets served from `volume-discount-4`:
 
 - An Assam Breakfast page shows the tier table with "Free shipping" on the 6+ row; a Gunpowder Green page renders no table.
 - The plus and minus buttons and typing into the quantity field move the highlight: 2 → 10%, 4 → 15%, 5 → 15%, 6 and 7 → 20%. No console errors.
