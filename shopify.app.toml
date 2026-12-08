@@ -4,7 +4,6 @@ application_url = "https://shopify.dev/apps/default-app-home"
 embedded = true
 
 [build]
-include_config_on_deploy = true
 automatically_update_urls_on_dev = true
 
 [webhooks]
@@ -23,5 +22,6 @@ redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
 [discount.metafields.app.function-configuration]
 type = "json"
 name = "Function configuration"
+description = "Volume tiers, eligible collections and free shipping tier for the discount function."
 access.admin = "merchant_read_write"
 access.storefront = "none"

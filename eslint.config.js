@@ -9,6 +9,7 @@ export default defineConfig(
   {
     ignores: [
       "**/node_modules/",
+      ".shopify/",
       "**/dist/",
       "**/generated/",
       "extensions/*/shopify.d.ts",
