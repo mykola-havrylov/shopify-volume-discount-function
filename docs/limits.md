@@ -28,7 +28,7 @@ The instruction budget is 73% of the limit and about 13% above the heaviest meas
 
 ## Measured
 
-Shopify CLI 4.9.4, 2026-11-20. Instructions from `npm run function:run` (`shopify app function run --json`), sizes of the compact JSON. Wasm module: 7,088 bytes.
+Shopify CLI 4.9.4, 2026-11-20. Instructions from `npm run function:run` (`shopify app function run --json`), sizes of the compact JSON. Wasm module: 7,088 bytes. Re-run with Shopify CLI 5.2.2 on 2026-12-08: the same module size, instruction counts and memory for every fixture.
 
 | Fixture                                          | Instructions | Input, bytes | Output, bytes | Memory, KiB |
 | ------------------------------------------------ | -----------: | -----------: | ------------: | ----------: |
