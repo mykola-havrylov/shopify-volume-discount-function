@@ -1,6 +1,6 @@
 # Third-party notices
 
-Direct npm dependencies of this repository and its workspaces, with the versions resolved in `package-lock.json` on 2026-11-19.
+Direct npm dependencies of this repository and its workspaces, with the versions resolved in `package-lock.json` on 2026-12-08.
 
 | Package                                  | Version   | License    | Workspace                                                           | Purpose                                            |
 | ---------------------------------------- | --------- | ---------- | ------------------------------------------------------------------- | -------------------------------------------------- |
@@ -10,9 +10,9 @@ Direct npm dependencies of this repository and its workspaces, with the versions
 | `@shopify/ui-extensions`                 | 2026.10.0 | MIT        | `extensions/app-home`, `extensions/volume-discount-settings`        | Admin extension API types                          |
 | `preact`                                 | 10.29.8   | MIT        | `extensions/app-home`, `extensions/volume-discount-settings`        | UI rendering for the admin extensions              |
 | `@preact/signals`                        | 2.11.4    | MIT        | `extensions/volume-discount-settings`                               | Reactive discount fields in the settings extension |
-| `eslint`                                 | 10.15.0   | MIT        | root                                                                | Linting                                            |
+| `eslint`                                 | 10.16.0   | MIT        | root                                                                | Linting                                            |
 | `@eslint/js`                             | 10.0.1    | MIT        | root                                                                | ESLint recommended rules                           |
-| `typescript-eslint`                      | 8.73.0    | MIT        | root                                                                | TypeScript rules for ESLint                        |
+| `typescript-eslint`                      | 8.74.0    | MIT        | root                                                                | TypeScript rules for ESLint                        |
 | `typescript`                             | 6.0.3     | Apache-2.0 | root                                                                | Type checking                                      |
 | `prettier`                               | 3.10.1    | MIT        | root                                                                | Formatting                                         |
 | `@types/node`                            | 22.20.5   | MIT        | root                                                                | Node.js types for tests and scripts                |

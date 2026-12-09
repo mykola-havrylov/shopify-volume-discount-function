@@ -20,10 +20,10 @@ Shopify can approximate tiers with several automatic "Amount off products" disco
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | One automatic discount per tier; a store can have at most 25 active automatic discounts, app discounts included ([Discount combinations](https://help.shopify.com/en/manual/discounts/discount-combinations)) | One discount with up to 5 tiers                                                                              |
 | Each discount is one type: amount off, buy X get Y or free shipping ([Discount types](https://help.shopify.com/en/manual/discounts/discount-types))                                                           | One function returns a product discount and, from a chosen tier, free shipping                               |
-| Shoppers learn about a tier only in the cart or at checkout                                                                                                                                                   | A product page block shows the tiers from the same configuration and highlights the one the quantity reaches |
+| The Liquid `product` object has no discount rules, so a theme can't read the tiers from the discounts ([product](https://shopify.dev/docs/api/liquid/objects/product))                                        | A product page block shows the tiers from the same configuration and highlights the one the quantity reaches |
 | Tiers are edited as separate discounts                                                                                                                                                                        | One settings form on the discount page, validated by the same rules the function uses                        |
 
-Shopify Scripts, which used to cover this kind of logic on Plus stores, stopped running on June 30, 2026 ([changelog](https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026)).
+Shopify Functions replace Shopify Scripts for custom discount logic; Scripts stopped running on June 30, 2026 ([changelog](https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026)).
 
 ## How it works
 
@@ -47,7 +47,7 @@ Discount page (admin): volume-discount-settings, validated with shared/config.ts
 | `extensions/app-home`                 | App Home UI extension                                                 | A single static page that points to Discounts                                                           |
 | `shared/config.ts`                    | TypeScript module                                                     | One configuration validator for the function and the settings extension                                 |
 
-The app has no backend: all parts are extensions hosted by Shopify. Configuration lives on each discount, and the product page reads a copy in an app-data metafield because Liquid can't read discount metafields. Combinations with other discounts are set on the discount itself. The reasons and rejected alternatives are in [docs/decisions.md](docs/decisions.md).
+The app has no backend: all parts are extensions hosted by Shopify. Configuration lives on each discount, and the product page reads a copy in an app-data metafield because the Liquid discount objects have no metafields ([discount_application](https://shopify.dev/docs/api/liquid/objects/discount_application)). Combinations with other discounts are set on the discount itself. The reasons and rejected alternatives are in [docs/decisions.md](docs/decisions.md).
 
 Configuration example:
 
@@ -125,4 +125,4 @@ docs/         decisions, function, limits, testing, provenance
 
 ## License and provenance
 
-Own code is under the [MIT License](LICENSE). Code that started from Shopify templates is listed in [docs/third-party-assets.md](docs/third-party-assets.md), npm packages in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the AI-generated product images in [docs/ai-assets.md](docs/ai-assets.md).
+Own code is under the [MIT License](LICENSE). Code that started from Shopify templates is listed in [docs/third-party-assets.md](docs/third-party-assets.md), npm packages in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the product images in [docs/ai-assets.md](docs/ai-assets.md).

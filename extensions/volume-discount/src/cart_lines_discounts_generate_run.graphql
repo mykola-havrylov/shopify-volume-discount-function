@@ -1,3 +1,4 @@
+# Input query for the product discount target: eligible cart lines and the discount configuration.
 query CartInput($collectionIds: [ID!]) {
   cart {
     lines {

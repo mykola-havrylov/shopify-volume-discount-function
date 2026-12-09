@@ -1,3 +1,4 @@
+# Input query for the delivery discount target: eligible cart lines, delivery groups and the discount configuration.
 query DeliveryInput($collectionIds: [ID!]) {
   cart {
     lines {
