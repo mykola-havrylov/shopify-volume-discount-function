@@ -112,7 +112,7 @@ Sources checked on 2026-11-19.
 
 **Why.**
 
-- Liquid can't read discount metafields, so the product page needs a copy.
+- The Liquid discount objects have no metafields ([discount_application](https://shopify.dev/docs/api/liquid/objects/discount_application)), so the product page needs a copy.
 - App-data metafields live on the app installation, are hidden from the Shopify admin and can be changed only by the app; Liquid reads them through `app.metafields`. They need no definition in `shopify.app.toml` and no `$app` prefix ([About metafields: app-data metafields](https://shopify.dev/docs/apps/build/metafields#app-data-metafields), [Liquid `app` object](https://shopify.dev/docs/api/liquid/objects/app)).
 - Shopify recommends app-owned or app-data metafields for every value a storefront extension renders ([Store storefront settings where only your app can write them](https://shopify.dev/docs/apps/build/security/storefront/store-settings-in-app-owned-metafields)).
 
