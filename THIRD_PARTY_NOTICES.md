@@ -1,6 +1,6 @@
 # Third-party notices
 
-Direct npm dependencies of this repository and its workspaces, with the versions resolved in `package-lock.json` on 2026-12-08.
+Direct npm dependencies of this repository and its workspaces, with the versions resolved in `package-lock.json` on 2026-12-09.
 
 | Package                                  | Version   | License    | Workspace                                                           | Purpose                                            |
 | ---------------------------------------- | --------- | ---------- | ------------------------------------------------------------------- | -------------------------------------------------- |
@@ -14,7 +14,7 @@ Direct npm dependencies of this repository and its workspaces, with the versions
 | `@eslint/js`                             | 10.0.1    | MIT        | root                                                                | ESLint recommended rules                           |
 | `typescript-eslint`                      | 8.74.0    | MIT        | root                                                                | TypeScript rules for ESLint                        |
 | `typescript`                             | 6.0.3     | Apache-2.0 | root                                                                | Type checking                                      |
-| `prettier`                               | 3.10.1    | MIT        | root                                                                | Formatting                                         |
-| `@types/node`                            | 22.20.5   | MIT        | root                                                                | Node.js types for tests and scripts                |
+| `prettier`                               | 3.10.2    | MIT        | root                                                                | Formatting                                         |
+| `@types/node`                            | 22.20.7   | MIT        | root                                                                | Node.js types for tests and scripts                |
 
 Shopify CLI is installed globally and is not a dependency of this repository.
