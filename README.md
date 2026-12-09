@@ -39,13 +39,13 @@ Discount page (admin): volume-discount-settings, validated with shared/config.ts
         └─► product page: volume-tiers-block (Liquid, app.metafields)
 ```
 
-| Part                                  | Type                                                                  | Role                                                                                                    |
-| ------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `extensions/volume-discount`          | Shopify Function, TypeScript compiled to WebAssembly                  | Sums the eligible quantity in one pass, picks the highest reached tier, returns the discount operations |
-| `extensions/volume-discount-settings` | Admin UI extension, `admin.discount-details.function-settings.render` | Collections, tiers and free shipping on the discount page; saves both metafields or aborts the save     |
-| `extensions/volume-tiers-block`       | Theme app extension, app block for product templates                  | "Buy more, save more" table; renders nothing for products outside the configured collections            |
-| `extensions/app-home`                 | App Home UI extension                                                 | A single static page that points to Discounts                                                           |
-| `shared/config.ts`                    | TypeScript module                                                     | One configuration validator for the function and the settings extension                                 |
+| Part                                  | Type                                                                  | Role                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `extensions/volume-discount`          | Shopify Function, TypeScript compiled to WebAssembly                  | Sums the eligible quantity in one pass, picks the highest reached tier, returns the discount operations    |
+| `extensions/volume-discount-settings` | Admin UI extension, `admin.discount-details.function-settings.render` | Collections, tiers and free shipping on the discount page; aborts the save if either metafield write fails |
+| `extensions/volume-tiers-block`       | Theme app extension, app block for product templates                  | "Buy more, save more" table; renders nothing for products outside the configured collections               |
+| `extensions/app-home`                 | App Home UI extension                                                 | A single static page that points to Discounts                                                              |
+| `shared/config.ts`                    | TypeScript module                                                     | One configuration validator for the function and the settings extension                                    |
 
 The app has no backend: all parts are extensions hosted by Shopify. Configuration lives on each discount, and the product page reads a copy in an app-data metafield because the Liquid discount objects have no metafields ([discount_application](https://shopify.dev/docs/api/liquid/objects/discount_application)). Combinations with other discounts are set on the discount itself. The reasons and rejected alternatives are in [docs/decisions.md](docs/decisions.md).
 
@@ -108,6 +108,7 @@ Create the discount and add the block after deploying, with no development previ
 ## Limitations
 
 - The product page shows the tiers of the last saved volume discount. Deleting or deactivating that discount does not clear them, because the app has no backend that receives discount events.
+- The settings form writes the product page copy when it submits, before Shopify saves the discount. If the discount then fails to save, the block already shows the new tiers.
 - The block checks collections published to the Online Store; the function counts membership in any channel. A collection that is not published there gets the discount at checkout but shows no table.
 - The highlight follows the quantity in the product form, not the items already in the cart.
 - Up to 5 tiers and 100 collections per discount.
