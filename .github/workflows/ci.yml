@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  SHOPIFY_CLI_VERSION: 4.9.4
+  SHOPIFY_CLI_VERSION: 5.2.2
   SHOPIFY_CLI_NO_ANALYTICS: "1"
   SHOPIFY_FLAG_NO_INPUT: "1"
 
