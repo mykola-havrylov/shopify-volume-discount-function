@@ -8,8 +8,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@preact/signals": "^2.3.x",
-    "@shopify/ui-extensions": "~2026.10.0",
+    "@preact/signals": "^2.12.x",
+    "@shopify/ui-extensions": "~2026.10.3",
     "preact": "^10.10.x"
   },
   "devDependencies": {
